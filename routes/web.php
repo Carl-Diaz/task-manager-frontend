@@ -7,13 +7,14 @@ use App\Http\Controllers\TaskController;
 Route::get('/login', [TaskManagerController::class, 'showLogin'])->name('login');
 Route::post('/login', [TaskManagerController::class, 'login']);
 Route::post('/logout', [TaskManagerController::class, 'logout'])->name('logout');
+
 // FUERA del middleware auth (acceso público)
 Route::get('/register', [TaskManagerController::class, 'showRegister'])->name('register.show');
 Route::post('/register', [TaskManagerController::class, 'register'])->name('register');
 
 
 Route::middleware('auth.api')->group(function () {
-    // ========== PROYECTOS ==========
+    // PROYECTOS 
     Route::get('/projects', [TaskManagerController::class, 'projects'])->name('projects');
     Route::post('/projects', [TaskManagerController::class, 'createProject'])->name('projects.create');
     Route::put('/projects/{id}', [TaskManagerController::class, 'updateProject'])->name('projects.update');
@@ -21,7 +22,7 @@ Route::middleware('auth.api')->group(function () {
     Route::post('/projects/{id}/archive', [TaskManagerController::class, 'archiveProject'])->name('projects.archive');
     Route::post('/projects/{id}/unarchive', [TaskManagerController::class, 'unarchiveProject'])->name('projects.unarchive');
 
-    // ========== TAREAS ==========
+    //  TAREAS 
     // Listar tareas
     Route::get('/projects/{projectId}/tasks', [TaskController::class, 'index'])->name('tasks.index');
     
@@ -38,6 +39,6 @@ Route::middleware('auth.api')->group(function () {
     Route::delete('/projects/{projectId}/tasks/{taskId}', [TaskController::class, 'destroy'])->name('tasks.destroy');
     
 
-    // RUTA ANTIGUA (mantener por compatibilidad)
+    
     Route::get('/projects/{id}/tasks', [TaskManagerController::class, 'showTasks'])->name('tasks.show.old');
 });

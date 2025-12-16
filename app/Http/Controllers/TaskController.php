@@ -74,17 +74,16 @@ class TaskController extends Controller
     return view('tasks.edit', compact('task', 'projectId'));
 }
 
-    // Actualizar tarea
-    // En TaskController.php
 
-// Completar tarea - CORRECTO
+
+// Completar tarea 
 public function complete($projectId, $taskId)
 {
     $response = $this->api->post('/projects/' . $projectId . '/tasks/' . $taskId . '/complete');
     return redirect()->route('tasks.index', $projectId);
 }
 
-// Actualizar tarea - CORRECTO
+// Actualizar tarea 
 public function update(Request $request, $projectId, $taskId)
 {
     $priorityMap = [
@@ -108,7 +107,7 @@ public function update(Request $request, $projectId, $taskId)
     return redirect()->route('tasks.index', $projectId);
 }
 
-// Eliminar tarea - CORRECTO
+// Eliminar tarea 
 public function destroy($projectId, $taskId)
 {
     $response = $this->api->delete('/projects/' . $projectId . '/tasks/' . $taskId);
